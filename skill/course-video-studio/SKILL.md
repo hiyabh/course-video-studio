@@ -5,7 +5,7 @@ description: >-
   animated lessons, each written as one text file (narration + scenes) and turned into a 1920x1080 MP4 with
   an AI narrator (Gemini TTS, checked by Whisper), scenes that land on the exact spoken words (titles, lists,
   comparisons, live diagrams, illustrations, screenshots with highlight boxes, exercise cards, QR links),
-  burned-in karaoke captions and a thumbnail. Also produces a syllabus, upload texts and a companion guide
+  burned-in karaoke captions, a beautiful opening image for every lesson (GPT Image) and a thumbnail. Also produces a syllabus, upload texts and a companion guide
   (DOCX + PDF), a local preview page and a viewing-notes form. Fixing a sentence re-records only that paragraph.
   TRIGGER on Hebrew: 'תבנה לי קורס', 'קורס וידאו', 'קורס דיגיטלי', 'סרטוני קורס', 'שיעורים מונפשים לקורס',
   'קורס מונפש', 'סילבוס וסרטונים', 'תוסיף שיעור לקורס', 'תתקן משפט בשיעור'. English: 'build a video course',
@@ -28,11 +28,14 @@ Check, and install what is missing yourself:
 - Node.js 18+ (renders run through `npx hyperframes@0.8.106`, pinned in build_video.py and render_video.py)
 - A Gemini API key (`GOOGLE_API_KEY`) in `<course>/.env` or in the environment. Only the user can create it:
   https://aistudio.google.com/apikey
+- An OpenAI API key (`OPENAI_API_KEY`) for the opening images, in the environment or in a `.env` file named by
+  `OPENAI_ENV_FILE`. Only the user can create it: https://platform.openai.com/api-keys
 - LibreOffice is optional (PDF of the guide)
 - The first narration downloads the Hebrew Whisper model (`ivrit-ai/whisper-large-v3-turbo-ct2`), about 1.6 GB, once.
 
-Costs: narration (Gemini TTS) and illustrations (Gemini flash-lite image) are paid per use. Check the
-current prices at https://ai.google.dev/pricing before a large run and tell the user the estimate.
+Costs: narration (Gemini TTS), illustrations (Gemini flash-lite image) and opening images (OpenAI GPT Image) are
+paid per use. Check the current prices at https://ai.google.dev/pricing and https://developers.openai.com/api/docs/pricing
+before a large run and tell the user the estimate.
 Everything else (Whisper, the render) runs locally for free.
 
 ## 1. New course
@@ -73,6 +76,20 @@ python -X utf8 -u render_queue.py --shard 1/2 > render_queue_1.log 2>&1   # opti
 ```
 `render_video.py` verifies each delivery (duration matches the audio, 1920x1080, has sound). Skips lessons
 already delivered unless `--force`.
+
+## 4b. Every lesson opens on a beautiful opening image (required)
+The first frame of a lesson is its preview in WhatsApp and in course players, so it is never a plain title on a dark
+background. Each lesson gets its own illustration behind the title card:
+1. Write one scene per lesson in `build/openers.json` (`{"<id>": "scene"}`, in English). Put recurring characters
+   under `"_cast"` (`{"NAME": "description"}`) and write NAME in capitals in the scenes, so they look the same in
+   every lesson. Keep the people on the left and right thirds; the script asks for a calm middle for the title.
+2. `python -X utf8 gen_openers.py all` -> `common/openers/<id>.png` (1920x1080) and the contact sheet
+   `qc_openers.jpg`. Skips images that exist. Fix one with `gen_openers.py --edit <id> "Change ONLY ..."`.
+3. Open every image and zoom into the background (people rules, no religious buildings or symbols), then show the
+   contact sheet to the user and wait for approval before building.
+4. `build_video.py` puts the image behind the title card by itself (it warns when one is missing), and frame 0
+   shows the image with the title already in place. Check it: `npx hyperframes snapshot --at 0 --no-end`.
+The thumbnail (`.jpg` next to each MP4) is taken inside the opening card (`THUMB_AT` in render_video.py).
 
 ## 5. Quality control before handing over
 - `python -X utf8 qc_video.py <id>`: a contact sheet, one frame every few seconds. Open it and look.

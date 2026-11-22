@@ -14,11 +14,24 @@ def _chapter_map(b):
     return f'<div class="chmap">{dots}</div>'
 
 
+OPEN_ZOOM = 1.06   # slow push into the opening image over the title card
+
+
 def _poster_title(bid, b, s, dur):
     """First frame of the lesson: everything already in place, only gentle life after it."""
     js = [f'tl.set(R.querySelector("#{bid} .wipe"), {{ scaleX: 0 }}, 0);',
           f'K.mark(tl, R, "#{bid} .hl", {s + 0.6});']
+    if b.get("open"):
+        js.append(f'K.ken(tl, R, "#{bid}-open", {s}, {dur}, {{ from: 1.0, to: {OPEN_ZOOM}, x: 0, y: 0 }});')
     return js + breathe(bid, ".tt", s + 0.5, dur - 1)
+
+
+def _opening_image(b, bid):
+    """Every lesson opens on its own illustration (common/openers/<id>.png), darkened behind the title."""
+    if not b.get("open"):
+        return ""
+    return (f'<div class="illus open-bg"><div class="kb" id="{bid}-open"><img src="assets/img/{b["open"]}.png" alt="" /></div>'
+            f'<div class="open-tint"></div></div>')
 
 
 def title(bid, b, s, dur, rel, i):
@@ -26,7 +39,8 @@ def title(bid, b, s, dur, rel, i):
     badge = f'<div class="chnum num" id="{bid}-n">{num}</div>' if num else ""
     if b.get("badge"):
         badge = f'<div class="lbadge" id="{bid}-n">{esc(b["badge"])}</div>'
-    h = (f'<div class="in center"><div class="wipe"></div>{badge}'
+    opened = " has-open" if b.get("open") and b.get("_poster") else ""
+    h = (f'<div class="in center{opened}">{_opening_image(b, bid) if opened else ""}<div class="wipe"></div>{badge}'
          f'<div class="eyebrow gold">{esc(b.get("eyebrow"))}</div>'
          f'<h1 class="h1 tt">{esc(b["title"])}</h1><div class="rule"></div>'
          f'<div class="body dim sub">{esc(b.get("sub"))}</div>{_chapter_map(b)}</div>')

@@ -17,6 +17,7 @@ from course import COMMON, COURSE, ENGINE, PARTS, VIDEOS, BUILD, lesson_ids, les
 TEMPLATE = BUILD / "clip_template"
 HF = "hyperframes@0.8.106"
 IMG_BEATS = ("story", "imgtext", "split")
+OPEN_IMG = "open"
 
 
 LIST_KEYS = ("nodes", "items", "steps_txt", "words")
@@ -56,6 +57,8 @@ def write_config(lid, les, meta):
     spec = [{"id": c["id"], "title": c["title"], "ink": c.get("ink", "torah"), "at": c.get("at", 0)} for c in les.CHAPTERS]
     (b / "chapter_spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     sync_title(les.CHAPTERS[0]["beats"][0], meta)
+    if opener_of(lid).exists():
+        les.CHAPTERS[0]["beats"][0]["open"] = OPEN_IMG
     for c in les.CHAPTERS:
         (b / "beats" / f'{c["id"]}.json').write_text(json.dumps(
             {"ghost": c.get("ghost", ""), "keywords": c.get("keywords", []), "beats": [normalize(b) for b in c["beats"]]}, ensure_ascii=False, indent=1),
@@ -84,7 +87,14 @@ def copy_media(lid, les):
                 shutil.copy2(src, dst)
             else:
                 missing.append(src.name)
+    if opener_of(lid).exists():
+        shutil.copy2(opener_of(lid), clip / "assets" / "img" / f"{OPEN_IMG}.png")
     return missing
+
+
+def opener_of(lid):
+    """The lesson's opening image (gen_openers.py). Every lesson should have one."""
+    return COMMON / "openers" / f"{lid}.png"
 
 
 def run_engine(lid, script, *args, check=True):
@@ -108,6 +118,8 @@ def build(lid, lint):
     missing = copy_media(lid, les)
     if missing:
         raise SystemExit(f"{lid}: missing media {missing}")
+    if not opener_of(lid).exists():
+        print(f"[{lid}] WARNING: no opening image ({opener_of(lid).name}) - run gen_openers.py {lid}")
     for script, args in (("clean_words.py", ()), ("make_chapters.py", ()), ("make_index.py", ("--no-audio",))):
         run_engine(lid, script, *args)
     code, out = run_engine(lid, "beats.py", check=False)

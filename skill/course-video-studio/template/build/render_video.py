@@ -16,7 +16,7 @@ from course import ENGINE, OUT, VIDEOS, lesson_ids, lesson_meta
 
 HF = "hyperframes@0.8.106"
 DRAFT_FPS = 15
-THUMB_AT = 2.8
+THUMB_AT = 1.2   # inside the opening title card (it ends near 2.7 s; 2.8 gave an empty frame)
 BAD_CHARS = set('<>"/\\|?*')
 
 

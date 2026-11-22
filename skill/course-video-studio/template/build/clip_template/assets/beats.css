@@ -9,6 +9,17 @@
 .t-title .eyebrow, .t-closing .eyebrow { margin-bottom: 22px; font-size: 34px; }
 .closing .tt { color: var(--torah); }
 
+/* opening image: the lesson's own illustration behind the title card (frame 0 = the preview image) */
+.has-open .open-bg { z-index: 0; }
+.has-open .open-tint { position: absolute; inset: 0;
+  background: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(17, 19, 27, 0.72) 0%, rgba(17, 19, 27, 0.5) 55%, rgba(17, 19, 27, 0.2) 100%),
+              linear-gradient(to top, rgba(17, 19, 27, 0.7) 0%, rgba(17, 19, 27, 0) 32%); }
+.has-open > :not(.open-bg):not(.wipe) { position: relative; z-index: 2; }
+.has-open .tt { text-shadow: 0 6px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.5); }
+.has-open .eyebrow, .has-open .sub { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75); }
+.has-open .sub { color: #F1ECE4; opacity: 0.92; }
+.has-open .lbadge { background: rgba(17, 19, 27, 0.55); }
+
 /* question */
 .t-question .qmark { position: absolute; left: 140px; top: -60px; font-family: var(--display); font-weight: 700;
   font-size: 720px; line-height: 1; color: var(--torah); opacity: 0; }
