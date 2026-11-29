@@ -107,6 +107,11 @@ python -X utf8 make_review_form.py    # 05 viewing-notes form (Excel) for the us
 ```
 The guide collects every PROMPT beat and the key points of each lesson automatically.
 
+The preview page is the user's review tool before upload. Its sticky bar sets one playback speed for all lessons
+(buttons 1 to 3, or the keys D faster / S slower / R reset, up to 4), moves on to the next lesson by itself, marks
+watched lessons, and switches between `סרטונים` and `סרטונים קולנועיים` when the cinematic edition exists. Re-run
+`make_preview.py` after a cinematic run so the page picks up the new files.
+
 ## Fixing a lesson later
 1. Edit `lesson.py`, run `check_lesson.py <id>`.
 2. `narrate.py <id>`: only paragraphs whose text changed are re-recorded; the rest come from the cache at no cost.
