@@ -196,10 +196,16 @@ def card(lid):
             f'<b>{meta["num"]} {html.escape(meta["title"])}</b><div>{html.escape(meta["promise"])}</div></div></div>')
 
 
+def both_editions():
+    """The edition switch only makes sense when lessons exist in both folders (a cinematic-only course has one)."""
+    lids = [lid for m in MODULES for lid, _, _ in m["lessons"]]
+    return {key for lid in lids for key in sources(lid)} == {key for key, _, _ in EDITIONS}
+
+
 def bar_html():
     speeds = "".join(f'<button type="button" data-rate="{s}" aria-pressed="false" dir="ltr">{s}</button>' for s in SPEEDS)
     editions = ""
-    if CINEMATIC_DIR.is_dir():
+    if both_editions():
         editions = '<div class="grp"><span class="lbl">מהדורה</span>' + "".join(
             f'<button type="button" data-edition="{key}" aria-pressed="false">{name}</button>'
             for key, name, _ in EDITIONS) + "</div>"
