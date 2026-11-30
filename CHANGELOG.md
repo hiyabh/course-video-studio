@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### Added (תוסף)
+- מיתוג קוד לחיים בכל סרטון: עץ וכיתוב בפינה לאורך כל השיעור, וחתימה בכרטיס הסיום ([make_index.py](skill/course-video-studio/template/build/engine/make_index.py))
+- רכיב LOGO: הלוגו המונפש של קוד לחיים, ו-END עם logo=True לסיום הקורס ([beat_types_brand.py](skill/course-video-studio/template/build/engine/beat_types_brand.py))
+- כלל כתיבה: בקשות בגוף שני עתיד ("תכתוב", "תציע"), ובדיקת מילים שהקריין קורא בשתי דרכים
+
 ## [1.1.0] - 2026-11-22
 
 ### Added (תוסף)

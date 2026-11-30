@@ -4,7 +4,7 @@ Every beat after a chapter's first needs `at` = a phrase as transcribed in words
 `reveal=[...]` anchors inner elements (items, nodes, chips) to the moment they are said."""
 
 __all__ = ["T", "S", "Q", "SAY", "KW", "KIN", "L", "C", "V", "SRC", "N", "IT", "SPLIT",
-           "FLOW", "CYCLE", "TL", "BARS", "SCALE", "VENN", "STACK", "LADDER", "END"]
+           "FLOW", "CYCLE", "TL", "BARS", "SCALE", "VENN", "STACK", "LADDER", "END", "LOGO"]
 
 
 def _b(t, at, reveal=None, **kw):
@@ -113,8 +113,14 @@ def LADDER(at, steps, title="", reveal=None):
     return _b("ladder", at, reveal, steps=steps, title=title)
 
 
-def END(at, title, eyebrow="", sub=""):
-    return _b("closing", at, title=title, eyebrow=eyebrow, sub=sub)
+def END(at, title, eyebrow="", sub="", logo=False):
+    """Closing card. logo=True ends on the animated קוד לחיים logo, with title and sub as the line under it."""
+    return _b("closing", at, title=title, eyebrow=eyebrow, sub=sub, **({"logo": True} if logo else {}))
+
+
+def LOGO(at, sub=""):
+    """The קוד לחיים logo builds itself: the </> mark lands on the tree as it grows, then the name."""
+    return _b("brand", at, sub=sub)
 
 
 # ---- course beats ----

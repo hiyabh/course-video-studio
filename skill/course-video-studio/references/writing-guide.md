@@ -30,6 +30,16 @@ Read first: `build/FACTS.md` (the ONLY source for prices, dates, names, button l
     the RTL caption flips it. Rephrase instead (והעוזר, בקובץ וורד).
   - Pronunciation fix: `{display|spoken}` shows `display` in the captions and sends `spoken` to the TTS,
     for example `{ו׳|וָו}` or `{Git|גִּיט}`. Add English words the transcriber must recognise to `TRANSLIT` in narrate.py.
+  - Requests to the chatbot use the spoken second-person future, never the formal imperative: "תכתוב", "תציע",
+    "תסכם", "תסביר", "תשאל", "תכין", not "כתוב", "הצע", "סכם", "הסבר", "שאל", "הכן". This holds in the narration,
+    on screen (PROMPT, CHAT, BA) and in the companion guide. The TTS misreads the short imperatives ("הצע"), and
+    learners speak this way anyway ("תן" stays "תן"). Hiya asked for it in both the Grok Bot and the AI course.
+  - Before recording, scan for words the TTS can read two ways ("ברכה" read as בְּרָכָה instead of בְּרַכָּה, "הקול"
+    heard as "הכול", "לעירייה", "קורות"): rephrase ("בגרסה העדינה") or use the `{display|spoken}` niqqud fix,
+    and run `transcribe_check.py <id>` on the delivered audio.
+- Branding is automatic: every lesson carries the קוד לחיים corner lockup (tree + name + course/lesson line) and a
+  קוד לחיים signature under the closing card. Open lesson 1.1 with `LOGO(at, sub)` (the animated logo; the corner
+  lockup steps aside while it plays), and end the course's final video with `END(..., logo=True)`.
 - Never tell learners to copy text from the video. Say: כתבו את הבקשה שעל המסך, או העתיקו אותה מהמדריך המלווה.
   The companion guide collects every PROMPT beat automatically.
 - Facts ONLY from FACTS.md. If unsure, do not say it. Never invent statistics, quotes or features.

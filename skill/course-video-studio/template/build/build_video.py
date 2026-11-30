@@ -89,6 +89,8 @@ def copy_media(lid, les):
                 missing.append(src.name)
     if opener_of(lid).exists():
         shutil.copy2(opener_of(lid), clip / "assets" / "img" / f"{OPEN_IMG}.png")
+    # every lesson carries the קוד לחיים logo: the corner lockup, the closing signature and the big logo beats
+    shutil.copy2(COMMON / "brand" / "tree-dark.png", clip / "assets" / "img" / "brand-tree.png")
     return missing
 
 
@@ -126,6 +128,7 @@ def build(lid, lint):
     print(f"[{lid}] " + out.replace("\n", f"\n[{lid}] "))
     if code:
         return False
+    run_engine(lid, "make_index.py", "--no-audio")   # again, now with the logo spans beats.py just wrote
     code, out = run_engine(lid, "density_check.py", check=False)
     print(f"[{lid}] " + out.splitlines()[0] + ("" if code == 0 else "\n" + out))
     if lint:

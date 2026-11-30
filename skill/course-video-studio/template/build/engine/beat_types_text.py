@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 """Text beats: title, question, say, source, verse, keyword, number, list, closing.
 Every renderer returns (html, js_lines). Text may mark highlight words with *word*."""
+from beat_types_brand import closing_logo
 from beat_util import HL_RE, breathe, esc, q, times, word_reveal
 
 RING_R = 190
+SIGNATURE_AT = 1.9   # the closing card's קוד לחיים signature rises after the title and its line
+SIGNATURE = ('<div class="csig"><img src="assets/img/brand-tree.png" alt="" />'
+             '<span class="bl-w1">קוד</span><span class="bl-w2">לחיים</span></div>')
 
 
 def _chapter_map(b):
@@ -62,8 +66,14 @@ def title(bid, b, s, dur, rel, i):
 
 
 def closing(bid, b, s, dur, rel, i):
+    if b.get("logo"):
+        return closing_logo(bid, b, s, dur, rel, i)
     h, js = title(bid, {**b, "_chcount": 0, "_chnum": None}, s, dur, rel, i)
-    return h.replace('class="in center"', 'class="in center closing"'), js
+    h = h.replace('class="in center"', 'class="in center closing"')
+    h = h[:h.rindex("</div>")] + SIGNATURE + "</div>"
+    js.append(f'tl.fromTo(R.querySelector("#{bid} .csig"), {{ opacity: 0, y: 20 }}, '
+              f'{{ opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }}, {round(s + SIGNATURE_AT, 2)});')
+    return h, js
 
 
 def question(bid, b, s, dur, rel, i):

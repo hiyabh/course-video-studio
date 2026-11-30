@@ -18,6 +18,10 @@ INK = {"torah": "#EE9A70", "math": "#8DB8E0", "both": "#B9A2E8", "warm": "#F0B27
 GLOW_PERIOD = 6
 BG_MOTES = 26
 GOLDEN = 0.6180339887
+BRAND_WINDOWS = "brand_windows.json"
+SHINE_AT = 0.35       # the corner logo's sweep; done before THUMB_AT (1.2s)
+SHINE_TRAVEL = 520
+MERGE_GAP = 2.5       # seconds: a shorter return of the corner logo between two spans would only blink
 
 
 def bg_motes():
@@ -34,6 +38,40 @@ def host(ch):
             f'data-duration="{dur}" data-track-index="2" data-width="1920" data-height="1080"></div>')
 
 
+def brand_lockup():
+    """The קוד לחיים corner lockup: tree + name, with the course and lesson under it. Visible from frame 0."""
+    return (f'        <div id="brand"><i class="bl-shine"></i>'
+            f'<img class="bl-tree" src="assets/img/brand-tree.png" alt="קוד לחיים" />'
+            f'<div class="bl-text"><div class="bl-name"><span class="bl-w1">קוד</span> <span class="bl-w2">לחיים</span></div>'
+            f'<div class="bl-course">{VCFG.get("brand", "")}</div></div></div>')
+
+
+def brand_windows():
+    """[start, end] spans (global seconds) of the big logo beats, written by beats.py."""
+    path = BUILD / BRAND_WINDOWS
+    spans = sorted(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else []
+    merged = []
+    for start, end in spans:   # back-to-back spans become one, so the logo does not blink between them
+        if merged and start - merged[-1][1] < MERGE_GAP:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+
+
+def brand_js(total):
+    """A light sweep and a small lift of the tree once the lesson starts; the lockup steps aside for the big logo."""
+    lines = [
+        f'      tl.fromTo("#brand .bl-shine", {{ x: 0 }}, {{ x: -{SHINE_TRAVEL}, duration: 0.9, ease: "power2.inOut" }}, {SHINE_AT});',
+        f'      tl.fromTo("#brand .bl-tree", {{ scale: 1 }}, {{ scale: 1.12, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }}, {SHINE_AT});',
+    ]
+    for start, end in brand_windows():
+        lines.append(f'      tl.to("#brand", {{ opacity: 0, duration: 0.4, ease: "power1.in" }}, {max(0, round(start - 0.3, 2))});')
+        if end < total - 0.5:
+            lines.append(f'      tl.to("#brand", {{ opacity: 1, duration: 0.6, ease: "power1.out" }}, {round(end, 2)});')
+    return lines
+
+
 def chrome(chapters, total):
     segs = "".join(
         f'<i class="seg" style="flex:{ch["end"] - ch["start"]:.1f}"></i>' for ch in chapters if ch.get("title")
@@ -44,7 +82,7 @@ def chrome(chapters, total):
         for ch in chapters if ch.get("title")
     )
     return f"""      <div id="chrome">
-        <div id="brand">{VCFG.get("brand", "")}</div>
+{brand_lockup()}
         <div id="bar"><div id="segs">{segs}</div><div id="fill"></div></div>
 {labels}
       </div>"""
@@ -70,6 +108,7 @@ def timeline_js(chapters, total):
         elif ink != prev:
             lines.append(f'      tl.to("#glow", {{ backgroundColor: "{ink}", duration: 2.5, ease: "sine.inOut" }}, {ch["start"]});')
         prev = ink
+    lines += brand_js(total)
     lines.append('      window.__timelines["main"] = tl;')
     return "\n".join(lines)
 

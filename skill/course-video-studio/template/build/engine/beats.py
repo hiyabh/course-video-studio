@@ -7,6 +7,7 @@ import json
 import sys
 
 import beat_types_app
+import beat_types_brand
 import beat_types_device
 import beat_types_diagram
 import beat_types_text
@@ -19,11 +20,13 @@ from config import BUILD, CLIP
 from transitions import pick, transition
 
 CHAPTERS = json.loads((BUILD / "chapters.json").read_text(encoding="utf-8"))
-RENDER = {**beat_types_app.RENDER, **beat_types_device.RENDER, **beat_types_text.RENDER, **beat_types_visual.RENDER, **beat_types_diagram.RENDER}
+RENDER = {**beat_types_app.RENDER, **beat_types_brand.RENDER, **beat_types_device.RENDER, **beat_types_text.RENDER, **beat_types_visual.RENDER, **beat_types_diagram.RENDER}
 LEAD = 0.15          # a beat appears this long after its anchor word starts
 MIN_BEAT = 1.6       # shorter beats are a spec error (the static checker keeps 2.5 as authoring margin)
 BEAT_TRACKS = (1, 4)
 ERRORS = []
+BRAND_WINDOWS = []   # spans where the corner logo steps aside (make_index): the big logo, and frames that reach the corner
+CORNER_BEATS = ("brand", "chat", "shot", "phone")   # chat window top 96, screenshot top 118, phone top 110
 KINETIC_LATE = ("kinetic",)
 LATE_GAP = 1.2
 LATE_LEAD = 0.5
@@ -103,6 +106,8 @@ def build_chapter(chnum, ch, spec, words):
         e = round((beats[k + 1]["g"] if k + 1 < len(beats) else end) - start, 2)
         if e - s < MIN_BEAT:
             ERRORS.append(f"{cid} beat {k} ({b['t']}) only {e - s:.2f}s at {b['g']:.1f} - merge or move anchors")
+        if b["t"] in CORNER_BEATS or b.get("logo"):
+            BRAND_WINDOWS.append([round(start + s, 2), round(start + e, 2)])
         html, lines = _beat_html(cid, k, b, s, round(e - s, 2), chnum)
         sections.append(html)
         js.extend(lines)
@@ -161,6 +166,7 @@ def main(ids):
         print(f"{ch['id']}: {len(spec['beats'])} beats")
     if not ids:
         sfx.save(BUILD / "sfx.json")
+        (BUILD / "brand_windows.json").write_text(json.dumps(BRAND_WINDOWS), encoding="utf-8")
     print(chr(10).join(ERRORS) or "all anchors resolved")
     sys.exit(1 if ERRORS else 0)
 

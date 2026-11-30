@@ -8,7 +8,7 @@
 Positions and choices derive from the beat index only, so every render is identical."""
 
 PALETTE = ["#EE9A70", "#86B9EA", "#B9A2E8", "#6CCB9C", "#E9C440", "#F28DB2"]
-NO_SHAPES = ("story", "imgtext", "split", "shot", "app", "title", "closing")
+NO_SHAPES = ("brand", "story", "imgtext", "split", "shot", "app", "title", "closing")
 # phone: shapes allowed (the phone is narrow and centred, margins are free)
 # (left %, top %) slots in the side margins, clear of the centre text, the top bar and the captions.
 SLOTS = [(3.5, 20), (93, 24), (6, 64), (91, 60), (14, 14), (82, 13), (2.5, 42), (95.5, 44)]
