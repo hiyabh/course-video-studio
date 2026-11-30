@@ -77,6 +77,10 @@ python -X utf8 -u render_queue.py --shard 1/2 > render_queue_1.log 2>&1   # opti
 `render_video.py` verifies each delivery (duration matches the audio, 1920x1080, has sound). Skips lessons
 already delivered unless `--force`.
 
+**Hiya's courses ship the cinematic edition only (30.11.2026):** skip the full `render_video.py all` above. After
+`build_video.py all --lint`, run `course-cinematic`'s `run_course.py all --cinematic-only` (two processes side by
+side with half the lesson ids each), and check its contact sheets in `סרטונים קולנועיים/_בקרה` by eye.
+
 ## 4b. Every lesson opens on a beautiful opening image (required)
 The first frame of a lesson is its preview in WhatsApp and in course players, so it is never a plain title on a dark
 background. Each lesson gets its own illustration behind the title card:
