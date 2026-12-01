@@ -10,6 +10,21 @@ Read first: `build/FACTS.md` (the ONLY source for prices, dates, names, button l
 
     python -X utf8 check_lesson.py <id>        (from inside build/)
 
+## Simplicity first - General Patton's rule: "מה שלא יהיה פשוט, פשוט לא יהיה"
+The course owner's standing rule for every course (2026-12-01). It outranks completeness.
+- The learner must SEE that it is easy, that it takes seconds, and that the tool does the work, not them.
+  Open every lesson on the result, then show how little it took to get there.
+- One request = one plain sentence, the way you talk to a person ("תמלא לי את הטופס הזה"). Never teach a
+  structured prompt ("say three things"), never make the learner prepare a file, a form or a list first.
+  When details are missing, the tool asks and the learner answers. Show that back-and-forth.
+- No technical terms and no tools the learner does not need. No "four ways to...", no library or protocol
+  names, no internals. Advanced material goes to a bonus lesson or out of the course.
+- Fewer, shorter lessons: about two minutes, one topic, one result. Prefer cutting a step to explaining it.
+- Caveats and safety: one simple rule that repeats ("it stops before pay and send, and you click"), not a
+  chapter of warnings.
+- Test before handing over: "will someone who watched this feel it is simple and want to try it now?" If not,
+  delete steps and shorten. Never fix it by adding explanation.
+
 ## Narration (BLOCKS)
 - 380-470 words per lesson (~3-3.7 minutes at the TTS pace of ~126 words per minute). 6-9 blocks of 40-80 words.
   The checker warns outside 330-520 and fails below 200 or above 600 (`WORDS_RANGE` in check_lesson.py).

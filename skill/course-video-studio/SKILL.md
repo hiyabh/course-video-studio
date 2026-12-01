@@ -52,6 +52,8 @@ levels, and what is out of scope. Then fill `build/course.py`:
   `(id, title, promise)`, and `FINAL_LESSONS`.
 - Ids are short ASCII (`m1l1`, `m2l3`, `bonus1`). The numbering shown on screen is computed from the order.
 Show the syllabus as a table and wait for approval. Delete `demo1`/`demo2` from course.py once real lessons exist.
+Before showing it, apply the simplicity rule (`references/writing-guide.md`, "Simplicity first"): fewer and
+shorter lessons, no technical lessons outside a bonus, every lesson a result the learner gets in seconds.
 
 ## 3. Facts
 Every price, date, name or button label the lessons mention goes into `build/FACTS.md` with its source URL
