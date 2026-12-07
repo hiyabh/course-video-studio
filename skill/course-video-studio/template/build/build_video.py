@@ -18,6 +18,7 @@ TEMPLATE = BUILD / "clip_template"
 HF = "hyperframes@0.8.106"
 IMG_BEATS = ("story", "imgtext", "split")
 OPEN_IMG = "open"
+BRAND_TREE = COMMON / "brand" / "tree-dark.png"
 
 
 LIST_KEYS = ("nodes", "items", "steps_txt", "words")
@@ -51,7 +52,7 @@ def write_config(lid, les, meta):
     for old in (b / "beats").glob("*.json"):
         old.unlink()
     video = {"title": meta["title"], "subtitle": meta["promise"], "density_max_gap": 12, "keywords": getattr(les, "KEYWORDS", []),
-             "brand": f'{COURSE["brand"]} · שיעור {meta["num"]}', "fixes": {}, "blocked_names": [], "blocked_stems": [],
+             "brand": f'{COURSE["brand"]} · שיעור {meta["num"]}', "house_brand": house_brand(), "fixes": {}, "blocked_names": [], "blocked_stems": [],
              "timed_drops": []}
     (b / "video.json").write_text(json.dumps(video, ensure_ascii=False, indent=1), encoding="utf-8")
     spec = [{"id": c["id"], "title": c["title"], "ink": c.get("ink", "torah"), "at": c.get("at", 0)} for c in les.CHAPTERS]
@@ -89,9 +90,17 @@ def copy_media(lid, les):
                 missing.append(src.name)
     if opener_of(lid).exists():
         shutil.copy2(opener_of(lid), clip / "assets" / "img" / f"{OPEN_IMG}.png")
-    # every lesson carries the קוד לחיים logo: the corner lockup, the closing signature and the big logo beats
-    shutil.copy2(COMMON / "brand" / "tree-dark.png", clip / "assets" / "img" / "brand-tree.png")
+    if house_brand():   # the corner lockup, the closing signature and the big logo beats all use the tree
+        shutil.copy2(BRAND_TREE, clip / "assets" / "img" / "brand-tree.png")
     return missing
+
+
+def house_brand():
+    """COURSE["house_brand"] turns on the קוד לחיים logo. It needs the tree image in common/brand."""
+    on = bool(COURSE.get("house_brand"))
+    if on and not BRAND_TREE.exists():
+        sys.exit(f'house_brand is on but {BRAND_TREE} is missing. Add the image or set COURSE["house_brand"] = False.')
+    return on
 
 
 def opener_of(lid):

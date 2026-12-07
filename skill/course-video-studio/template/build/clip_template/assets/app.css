@@ -109,7 +109,8 @@
 /* ---------- lesson badge on the title card + brand ---------- */
 .lbadge { display: inline-block; padding: 10px 30px; border-radius: 999px; border: 3px solid var(--torah); color: var(--torah);
   font-family: var(--display); font-weight: 700; font-size: 40px; margin-bottom: 28px; }
-/* קוד לחיים corner lockup (make_index.brand_lockup): tree + name on a soft dark pill, readable over illustrations */
+/* corner lockup (make_index.brand_lockup): course + lesson line on a soft dark pill, readable over illustrations;
+   with COURSE["house_brand"] the קוד לחיים tree + name sit before it */
 #brand { position: absolute; top: 66px; left: 96px; display: flex; align-items: center; gap: 14px; direction: rtl;
   padding: 7px 18px 7px 24px; border-radius: 20px; overflow: hidden; background: rgba(12, 14, 22, 0.5);
   border: 1px solid rgba(245, 240, 232, 0.09); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); }
@@ -120,6 +121,8 @@
 #brand .bl-w2 { background: linear-gradient(90deg, #8ae66f, #45c6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #brand .bl-course { font-family: var(--ui); font-weight: 700; font-size: 19px; color: var(--muted); white-space: nowrap; letter-spacing: 0.02em; }
 #brand .bl-course b { color: var(--torah); }
+#brand.plain { padding: 10px 22px; }
+#brand.plain .bl-course { font-size: 22px; color: var(--fg); }
 #brand .bl-shine { position: absolute; top: -20px; bottom: -20px; right: -120px; width: 90px; transform: skewX(-18deg);
   background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0)); }
 

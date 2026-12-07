@@ -12,7 +12,7 @@ import os
 import re
 import sys
 
-from course import COMMON, ENGINE, FINAL_LESSONS, lesson_ids, lesson_meta, load_lesson
+from course import COMMON, COURSE, ENGINE, FINAL_LESSONS, lesson_ids, lesson_meta, load_lesson
 
 os.environ.setdefault("VID", ".")
 sys.path.insert(0, str(ENGINE))
@@ -115,6 +115,8 @@ def check(lid):
                     events.append(r)
             if b["t"] in IMG_BEATS and not (COMMON / "img" / f'{b["img"]}.png').exists():
                 errs.append(f'{c["id"]} beat {bi}: image {b["img"]!r} not in common/img')
+            if (b["t"] == "brand" or b.get("logo")) and not COURSE.get("house_brand"):
+                errs.append(f'{c["id"]} beat {bi}: LOGO(...) and END(..., logo=True) need COURSE["house_brand"] = True')
             if b["t"] == "shot" and not (COMMON / "shots" / b["img"]).exists():
                 errs.append(f'{c["id"]} beat {bi}: screenshot {b["img"]!r} not in common/shots')
             if b["t"] == "app":

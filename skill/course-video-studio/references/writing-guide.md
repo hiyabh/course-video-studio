@@ -48,13 +48,14 @@ The course owner's standing rule for every course (2026-12-01). It outranks comp
   - Requests to the chatbot use the spoken second-person future, never the formal imperative: "תכתוב", "תציע",
     "תסכם", "תסביר", "תשאל", "תכין", not "כתוב", "הצע", "סכם", "הסבר", "שאל", "הכן". This holds in the narration,
     on screen (PROMPT, CHAT, BA) and in the companion guide. The TTS misreads the short imperatives ("הצע"), and
-    learners speak this way anyway ("תן" stays "תן"). Hiya asked for it in both the Grok Bot and the AI course.
+    learners speak this way anyway ("תן" stays "תן").
   - Before recording, scan for words the TTS can read two ways ("ברכה" read as בְּרָכָה instead of בְּרַכָּה, "הקול"
     heard as "הכול", "לעירייה", "קורות"): rephrase ("בגרסה העדינה") or use the `{display|spoken}` niqqud fix,
     and run `transcribe_check.py <id>` on the delivered audio.
-- Branding is automatic: every lesson carries the קוד לחיים corner lockup (tree + name + course/lesson line) and a
-  קוד לחיים signature under the closing card. Open lesson 1.1 with `LOGO(at, sub)` (the animated logo; the corner
-  lockup steps aside while it plays), and end the course's final video with `END(..., logo=True)`.
+- Branding is automatic: every lesson carries a corner lockup with the course name and lesson number
+  (`COURSE["brand"]` in course.py). Only with `COURSE["house_brand"] = True` (the קוד לחיים courses) does the lockup
+  add the tree and name, a signature rises under the closing card, and the logo beats are allowed: open lesson 1.1
+  with `LOGO(at, sub)` and end the final video with `END(..., logo=True)`. check_lesson.py rejects them otherwise.
 - Never tell learners to copy text from the video. Say: כתבו את הבקשה שעל המסך, או העתיקו אותה מהמדריך המלווה.
   The companion guide collects every PROMPT beat automatically.
 - Facts ONLY from FACTS.md. If unsure, do not say it. Never invent statistics, quotes or features.

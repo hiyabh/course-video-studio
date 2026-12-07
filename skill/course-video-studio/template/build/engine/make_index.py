@@ -38,8 +38,14 @@ def host(ch):
             f'data-duration="{dur}" data-track-index="2" data-width="1920" data-height="1080"></div>')
 
 
+HOUSE = bool(VCFG.get("house_brand"))
+
+
 def brand_lockup():
-    """The קוד לחיים corner lockup: tree + name, with the course and lesson under it. Visible from frame 0."""
+    """The corner lockup, visible from frame 0: the course and lesson line, under the קוד לחיים tree + name when
+    COURSE["house_brand"] is on."""
+    if not HOUSE:
+        return f'        <div id="brand" class="plain"><div class="bl-text"><div class="bl-course">{VCFG.get("brand", "")}</div></div></div>'
     return (f'        <div id="brand"><i class="bl-shine"></i>'
             f'<img class="bl-tree" src="assets/img/brand-tree.png" alt="קוד לחיים" />'
             f'<div class="bl-text"><div class="bl-name"><span class="bl-w1">קוד</span> <span class="bl-w2">לחיים</span></div>'
@@ -61,7 +67,7 @@ def brand_windows():
 
 def brand_js(total):
     """A light sweep and a small lift of the tree once the lesson starts; the lockup steps aside for the big logo."""
-    lines = [
+    lines = [] if not HOUSE else [
         f'      tl.fromTo("#brand .bl-shine", {{ x: 0 }}, {{ x: -{SHINE_TRAVEL}, duration: 0.9, ease: "power2.inOut" }}, {SHINE_AT});',
         f'      tl.fromTo("#brand .bl-tree", {{ scale: 1 }}, {{ scale: 1.12, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }}, {SHINE_AT});',
     ]

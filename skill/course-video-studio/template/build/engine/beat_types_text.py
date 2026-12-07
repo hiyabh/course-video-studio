@@ -5,7 +5,7 @@ from beat_types_brand import closing_logo
 from beat_util import HL_RE, breathe, esc, q, times, word_reveal
 
 RING_R = 190
-SIGNATURE_AT = 1.9   # the closing card's קוד לחיים signature rises after the title and its line
+SIGNATURE_AT = 1.9   # the closing card's house-brand signature rises after the title and its line
 SIGNATURE = ('<div class="csig"><img src="assets/img/brand-tree.png" alt="" />'
              '<span class="bl-w1">קוד</span><span class="bl-w2">לחיים</span></div>')
 
@@ -65,11 +65,19 @@ def title(bid, b, s, dur, rel, i):
     return h, js + breathe(bid, ".tt", s + 2, dur - 2.5)
 
 
+def house_brand():
+    """COURSE["house_brand"], carried into video.json by build_video.py."""
+    from config import CFG   # needs VID; imported here so the module loads without it
+    return bool(CFG.get("house_brand"))
+
+
 def closing(bid, b, s, dur, rel, i):
     if b.get("logo"):
         return closing_logo(bid, b, s, dur, rel, i)
     h, js = title(bid, {**b, "_chcount": 0, "_chnum": None}, s, dur, rel, i)
     h = h.replace('class="in center"', 'class="in center closing"')
+    if not house_brand():
+        return h, js
     h = h[:h.rindex("</div>")] + SIGNATURE + "</div>"
     js.append(f'tl.fromTo(R.querySelector("#{bid} .csig"), {{ opacity: 0, y: 20 }}, '
               f'{{ opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }}, {round(s + SIGNATURE_AT, 2)});')

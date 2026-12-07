@@ -1,12 +1,12 @@
 ---
 name: course-video-studio
 description: >-
-  Build a complete Hebrew video course from scratch: a syllabus in levels and chapters, then 2-4 minute
-  animated lessons, each written as one text file (narration + scenes) and turned into a 1920x1080 MP4 with
-  an AI narrator (Gemini TTS, checked by Whisper), scenes that land on the exact spoken words (titles, lists,
-  comparisons, live diagrams, illustrations, screenshots with highlight boxes, exercise cards, QR links),
-  burned-in karaoke captions, a beautiful opening image for every lesson (GPT Image) and a thumbnail. Also produces a syllabus, upload texts and a companion guide
-  (DOCX + PDF), a local preview page and a viewing-notes form. Fixing a sentence re-records only that paragraph.
+  שם בעברית - בניית קורס וידאו. Build a complete Hebrew video course from scratch: a syllabus in levels and
+  chapters, then 2-4 minute animated lessons, each one text file (narration + scenes) turned into a 1920x1080 MP4:
+  AI narrator (Gemini TTS, checked by Whisper), scenes timed to the spoken words (diagrams,
+  illustrations, marked screenshots, QR links), karaoke captions, an opening image per
+  lesson (GPT Image) and a thumbnail. Also writes the syllabus, upload texts, a companion guide
+  (DOCX + PDF) and a preview page. Fixing a sentence re-records only that paragraph.
   TRIGGER on Hebrew: 'תבנה לי קורס', 'קורס וידאו', 'קורס דיגיטלי', 'סרטוני קורס', 'שיעורים מונפשים לקורס',
   'קורס מונפש', 'סילבוס וסרטונים', 'תוסיף שיעור לקורס', 'תתקן משפט בשיעור'. English: 'build a video course',
   'online course videos', 'animated course lessons'. NOT for one long recorded lesson (lesson-video),
@@ -48,7 +48,7 @@ from inside `build/`. Run `python -X utf8 check_lesson.py demo1` once to confirm
 ## 2. Syllabus first, approval before writing
 Interview the user briefly: who the learners are, what they should be able to do at the end, how many
 levels, and what is out of scope. Then fill `build/course.py`:
-- `COURSE` (title, subtitle, brand, instructor), `PARTS` (levels; one is fine), `MODULES` with lessons as
+- `COURSE` (title, subtitle, brand, instructor; leave `house_brand` False), `PARTS` (levels; one is fine), `MODULES` with lessons as
   `(id, title, promise)`, and `FINAL_LESSONS`.
 - Ids are short ASCII (`m1l1`, `m2l3`, `bonus1`). The numbering shown on screen is computed from the order.
 Show the syllabus as a table and wait for approval. Delete `demo1`/`demo2` from course.py once real lessons exist.
@@ -79,9 +79,11 @@ python -X utf8 -u render_queue.py --shard 1/2 > render_queue_1.log 2>&1   # opti
 `render_video.py` verifies each delivery (duration matches the audio, 1920x1080, has sound). Skips lessons
 already delivered unless `--force`.
 
-**Hiya's courses ship the cinematic edition only (30.11.2026):** skip the full `render_video.py all` above. After
-`build_video.py all --lint`, run `course-cinematic`'s `run_course.py all --cinematic-only` (two processes side by
-side with half the lesson ids each), and check its contact sheets in `סרטונים קולנועיים/_בקרה` by eye.
+**Cinematic edition (optional, the `course-cinematic` skill installed alongside this one):** film grain, camera
+moves, chapter transitions, kinetic type and a 3D MacBook for screenshots. To ship only that edition, skip the full
+`render_video.py all` above: after `build_video.py all --lint` run `course-cinematic`'s
+`run_course.py all --cinematic-only` (two processes side by side with half the lesson ids each), and check its contact
+sheets in `סרטונים קולנועיים/_בקרה` by eye. Ask the user once which edition they want.
 
 ## 4b. Every lesson opens on a beautiful opening image (required)
 The first frame of a lesson is its preview in WhatsApp and in course players, so it is never a plain title on a dark

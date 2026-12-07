@@ -5,10 +5,20 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-07
+
 ### Added (תוסף)
+- הסקיל [course-cinematic](skill/course-cinematic/SKILL.md) נכנס לחבילה: גרסה קולנועית לכל השיעורים, ו-[install.sh](install.sh) מתקין את שני הסקילים
+- מתג `house_brand` ב-[course.py](skill/course-video-studio/template/build/course.py): מיתוג קוד לחיים רק כשמדליקים אותו
+- דף ההתקנה: שלב מפתח OpenAI לאיורי הפתיחה, החלק הקולנועי ותצוגה מקדימה לשיתוף בווטסאפ
 - מיתוג קוד לחיים בכל סרטון: עץ וכיתוב בפינה לאורך כל השיעור, וחתימה בכרטיס הסיום ([make_index.py](skill/course-video-studio/template/build/engine/make_index.py))
 - רכיב LOGO: הלוגו המונפש של קוד לחיים, ו-END עם logo=True לסיום הקורס ([beat_types_brand.py](skill/course-video-studio/template/build/engine/beat_types_brand.py))
 - כלל כתיבה: בקשות בגוף שני עתיד ("תכתוב", "תציע"), ובדיקת מילים שהקריין קורא בשתי דרכים
+
+### Changed (שונה)
+- ברירת המחדל לקורס חדש היא בלי לוגו: בפינה מופיעים רק שם הקורס ומספר השיעור, וכרטיס הסיום בלי חתימה
+- הלוגו של קוד לחיים לא נארז יותר עם הסקיל, ו-LOGO(...) נדחה בבדיקה כשהמיתוג כבוי
+- תיאורי שני הסקילים קוצרו מתחת ל-1024 תווים, כדי שמילות ההפעלה לא ייחתכו
 
 ## [1.1.0] - 2026-11-22
 

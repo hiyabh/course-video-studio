@@ -20,6 +20,9 @@ COURSE = {
     "subtitle": "משפט אחד שמסביר מה מקבלים",
     "brand": "<b>שם הקורס</b>",          # shown small in the corner of every video
     "instructor": "שם המדריך",
+    # The קוד לחיים house brand: corner tree + name, closing signature, LOGO(...) and END(..., logo=True).
+    # Leave False for any other course. True needs common/brand/tree-dark.png.
+    "house_brand": False,
 }
 
 # Levels (parts). One part is fine; the key "בונוס" gets a bonus label instead of a level name.

@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>סטודיו לקורס וידאו</title>
+<title>סטודיו לקורס וידאו - סקיל ל-Claude Code</title>
+<meta name="description" content="Claude Code בונה קורס וידאו בעברית מסילבוס ועד שיעורים מונפשים עם קריין, וגרסה קולנועית בפקודה אחת.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="סטודיו לקורס וידאו">
+<meta property="og:title" content="סטודיו לקורס וידאו - סקיל ל-Claude Code">
+<meta property="og:description" content="Claude Code בונה קורס וידאו בעברית מסילבוס ועד שיעורים מונפשים עם קריין, וגרסה קולנועית בפקודה אחת.">
+<meta property="og:url" content="https://hiyabh.github.io/course-video-studio/">
+<meta property="og:image" content="https://hiyabh.github.io/course-video-studio/og-course-studio-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hiyabh.github.io/course-video-studio/og-course-studio-v1.jpg">
 <style>
   :root {
     --bg: #f7f5f0; --card: #ffffff; --ink: #1b1d26; --muted: #5d6070; --line: #e4e0d6;
@@ -41,14 +53,15 @@
 <body>
 <main>
   <h1>סטודיו לקורס וידאו</h1>
-  <p class="lead">סקיל ל-Claude Code שבונה קורס וידאו שלם בעברית: סילבוס, שיעורים מונפשים עם קריין, כתוביות ותמונה ממוזערת, ומדריך מלווה. כל שיעור הוא קובץ טקסט אחד, ותיקון משפט לא דורש לערוך וידאו.</p>
+  <p class="lead">שני סקילים ל-Claude Code שבונים קורס וידאו שלם בעברית: סילבוס, שיעורים מונפשים עם קריין וכתוביות, מדריך מלווה, ובסוף גרסה קולנועית של כל השיעורים. כל שיעור הוא קובץ טקסט אחד, ולכן תיקון משפט לא דורש לערוך וידאו.</p>
 
   <h2>מה מקבלים</h2>
   <div class="card">
     <ul>
       <li>סילבוס ברמות ובפרקים, שאתה מאשר לפני שנכתב שיעור אחד.</li>
       <li>שיעורים של 2 עד 4 דקות ב-1920 על 1080: קריינות בקול מלאכותי שנבדקת אוטומטית, וסצנות שעולות בדיוק על המילה הנאמרת. יש כותרות, רשימות, השוואות, תרשימים חיים, איורים, צילומי מסך עם סימון, כרטיסי תרגיל וקוד QR.</li>
-      <li>כתוביות קריוקי צרובות בסרטון, ותמונה ממוזערת לכל שיעור.</li>
+      <li>איור פתיחה משלו לכל שיעור, שהוא גם התצוגה המקדימה בווטסאפ ובנגן הקורס, כתוביות קריוקי צרובות בסרטון ותמונה ממוזערת.</li>
+      <li>גרסה קולנועית בפקודה אחת: גרעיניות של סרט, מצלמה שנושמת, מעברי אור בין פרקים, טקסט קינטי, צילומי מסך שעוברים למחשב נייד תלת-ממדי, ואפקטים קוליים.</li>
       <li>סילבוס, טקסטים לדף הקורס ומדריך מלווה ב-Word וב-PDF, ודף צפייה בכל הקורס.</li>
       <li>תיקון אחרי שהסרטון כבר מוכן: מקליטים מחדש רק את הפסקה שהשתנתה.</li>
     </ul>
@@ -59,7 +72,7 @@
     <div class="num">1</div>
     <div style="flex:1; min-width:0">
       פותחים את Claude Code ומדביקים את הבקשה הזאת:
-      <div class="copybox"><pre class="he" id="p1">תתקין לי את הסקיל course-video-studio עם הפקודה הזאת, ואחר כך תבדוק שכל מה שהוא צריך מותקן אצלי (Python, ffmpeg, Node) ותתקין מה שחסר:
+      <div class="copybox"><pre class="he" id="p1">תתקין לי את הסקילים course-video-studio ו-course-cinematic עם הפקודה הזאת, ואחר כך תבדוק שכל מה שהם צריכים מותקן אצלי (Python, ffmpeg, Node) ותתקין מה שחסר:
 curl -fsSL https://hiyabh.github.io/course-video-studio/install.sh | bash</pre><button data-copy="p1">העתק</button></div>
     </div>
   </div>
@@ -67,11 +80,18 @@ curl -fsSL https://hiyabh.github.io/course-video-studio/install.sh | bash</pre><
     <div class="num">2</div>
     <div>
       יוצרים מפתח Gemini בחינם ב-<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.
-      הוא משמש לקריינות ולאיורים, שהם החלק היחיד בתהליך שעולה כסף, לפי שימוש. כש-Claude יבקש, נותנים לו את המפתח והוא ישמור אותו בקובץ <code>.env</code> של הקורס.
+      הוא משמש לקריינות ולאיורים בתוך השיעורים, והתשלום לפי שימוש. כש-Claude יבקש, נותנים לו את המפתח והוא ישמור אותו בקובץ <code>.env</code> של הקורס.
     </div>
   </div>
   <div class="card step">
     <div class="num">3</div>
+    <div>
+      יוצרים מפתח OpenAI ב-<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>, ומוסיפים אמצעי תשלום בחשבון.
+      הוא משמש לאיור הפתיחה של כל שיעור, גם הוא בתשלום לפי שימוש. לפני הרצה גדולה Claude מציג הערכת עלות.
+    </div>
+  </div>
+  <div class="card step">
+    <div class="num">4</div>
     <div style="flex:1; min-width:0">
       סוגרים ופותחים מחדש את Claude Code, ומבקשים:
       <div class="copybox"><pre class="he" id="p2">תבנה לי קורס וידאו על ___ עבור ___. תתחיל מסילבוס, ותראה לי אותו לפני שאתה כותב שיעורים.</pre><button data-copy="p2">העתק</button></div>
@@ -85,13 +105,14 @@ curl -fsSL https://hiyabh.github.io/course-video-studio/install.sh | bash</pre><
       <li><b>שיעור אחד מלוטש:</b> הוא כותב את השיעור הראשון, מקליט, ומרנדר טיוטה מהירה. רק אחרי שאתה מאשר אותה הוא ממשיך לשאר השיעורים.</li>
       <li><b>עובדות:</b> כל מחיר, תאריך או שם שנאמר בקורס נבדק ונרשם עם מקור בקובץ עובדות.</li>
       <li><b>בקרה:</b> לפני מסירה הוא בודק דפי פריימים, את עוצמת השמע, ותמלול חוזר של הקריינות מול התסריט.</li>
+      <li><b>גרסה קולנועית:</b> כשהשיעורים מוכנים מבקשים "תעשה את כל השיעורים קולנועיים". זה רץ ברקע, בערך 6 עד 8 דקות לשיעור, ולא נוגע בשיעורים המקוריים.</li>
     </ul>
     <p class="muted">שיעור לדוגמה מגיע עם הסקיל. אחרי ההתקנה אפשר לבקש: "תבנה את שיעור הדוגמה ותראה לי טיוטה".</p>
   </div>
 
   <h2>עדכון לגרסה חדשה</h2>
   <div class="copybox"><pre id="p3">curl -fsSL https://hiyabh.github.io/course-video-studio/install.sh | bash -s -- --update</pre><button data-copy="p3">העתק</button></div>
-  <p class="muted">מה שצריך במחשב: Python 3.10 ומעלה, ffmpeg ו-Node.js 18 ומעלה. Claude Code מתקין אותם בעצמו. בהקראה הראשונה יורד מודל תמלול עברי בנפח של כ-1.6 ג'יגה, פעם אחת בלבד.</p>
+  <p class="muted">הפקודה מעדכנת את שני הסקילים. מה שצריך במחשב: Python 3.10 ומעלה, ffmpeg ו-Node.js 18 ומעלה. Claude Code מתקין אותם בעצמו. בהקראה הראשונה יורד מודל תמלול עברי בנפח של כ-1.6 ג'יגה, פעם אחת בלבד.</p>
 </main>
 <script>
   document.querySelectorAll("button[data-copy]").forEach(function (b) {
